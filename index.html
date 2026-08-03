@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk — Fetch API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__mark">PAW</span>
+        <span class="brand__text">Katalog Produk</span>
+      </div>
+      <div class="topbar__controls">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Cari produk… (mis. phone, shirt, laptop)"
+          class="search-input"
+        >
+        <button id="reloadBtn" class="btn-reload" type="button">Muat Ulang</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page__intro">
+      <h1>Daftar Produk</h1>
+      <p id="statusLine" class="status-line">Menghubungi API…</p>
+    </section>
+
+    <section id="loadingState" class="state-block">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Mengambil data produk…</p>
+    </section>
+
+    <section id="errorState" class="state-block state-block--error" hidden>
+      <p class="state-block__title">Gagal memuat data</p>
+      <p id="errorMessage" class="state-block__desc">Terjadi kesalahan.</p>
+      <button id="retryBtn" class="btn-reload" type="button">Coba Lagi</button>
+    </section>
+
+    <section id="emptyState" class="state-block" hidden>
+      <p class="state-block__title">Tidak ada produk ditemukan</p>
+      <p class="state-block__desc">Coba kata kunci pencarian yang lain.</p>
+    </section>
+
+    <section id="productGrid" class="product-grid" hidden></section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Tugas PAW — Fetch API dengan HTML, CSS, dan JavaScript native.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
